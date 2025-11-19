@@ -11,30 +11,14 @@ Data Processing: Missing values in Item_Weight and Outlet_Size are handled, and 
 
 Model Training: A robust Scikit-learn Pipeline is used, incorporating preprocessing steps (StandardScaler, OneHotEncoder) and a Gradient Boosting Regressor (GBM), which demonstrated the best performance.
 
-Deployment: The trained model is saved using joblib and served as a high-performance REST API using FastAPI and Uvicorn, containerized with Docker.
+Deployment: The trained model is saved using joblib and served as a high-performance REST API using FastAPI and Uvicorn, containerised with Docker.
 
-Key Modeling Insights:
-
-Item MRP (Maximum Retail Price) is the most significant predictor of sales.
-
-The Outlet Type (specifically Supermarket Type3) has a major positive impact on sales.
 
 📁 Project Structure
-Plaintext
 
-BigMart_Sales_Project/
-├── data/
-│   ├── train_v9rqX0R.csv     # Training data (contains sales column)
-│   └── test_AbJTz2l.csv      # Test data (target variable to predict)
-├── models/
-│   └── model.pkl             # Trained Gradient Boosting Pipeline
-├── src/
-│   ├── train.py              # Script for data prep, training, and model saving
-│   └── predict.py            # FastAPI service code
-├── Dockerfile                # Instructions to build the containerized service
-├── requirements.txt          # Python dependencies
-├── README.md                 # This file
-└── notebook.ipynb            # (Optional) EDA and model selection process
+
+<img width="1370" height="503" alt="image" src="https://github.com/user-attachments/assets/aac8687a-6dcd-497c-a348-f1f828fc13f0" />
+
 ⚙️ Instructions on How to Run the Project
 Prerequisites
 You need the following installed:
@@ -64,14 +48,14 @@ Run Uvicorn: Execute the command from the root of the project folder.
 Bash
 
 uvicorn src.predict:app --host 0.0.0.0 --port 8000 --reload
-Step 3: Containerized Deployment (With Docker)
+Step 3: Containerised Deployment (With Docker)
 This is the recommended way to run the service for production consistency.
 
 Build the Docker Image: (Ensure the model.pkl file exists before building.)
 
 Bash
 
-docker build -t bigmart-sales-predictor .
+docker build -t bigmart-sales-predictor.
 Run the Container: This maps the container's internal port 80 (defined in Dockerfile) to your local port 8000.
 
 Bash
