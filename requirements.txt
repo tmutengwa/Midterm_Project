@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn
+fastapi            # New: The framework
+uvicorn[standard]  # New: The ASGI server for FastAPI
+joblib
